@@ -1,0 +1,9 @@
+cmake_minimum_required(VERSION 3.0)
+
+project(adk-utils)
+
+include(GNUInstallDirs)
+
+# Add manager projects
+add_subdirectory(adk-log)
+
