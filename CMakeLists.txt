@@ -6,4 +6,5 @@ include(GNUInstallDirs)
 
 # Add manager projects
 add_subdirectory(adk-log)
+add_subdirectory(adk-wakelock)
 
