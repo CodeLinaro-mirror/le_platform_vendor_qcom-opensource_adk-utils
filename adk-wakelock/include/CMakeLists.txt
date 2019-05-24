@@ -7,6 +7,6 @@ endif()
 configure_file("wakelock.h.template" "adk/wakelock.h" )
 
 install(
-  DIRECTORY adk
+  DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/adk
   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
