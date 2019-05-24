@@ -38,10 +38,13 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * Header only wakelock library
  */
 
+// Set from CMake to allow wakelocks to be stubbed out.
+@WAKELOCKS_ENABLED_STR@
+
 #include <syslog.h>
 #include <fstream>
 
-/* WakeLock macros*/
+/* WakeLock macros */
 #define MAX_WAKE_LOCK_COMMAND_STRING 100
 #define WAKELOCK_NO_TIMEOUT 0
 #define WAKELOCK_RELEASE_AFTER_1_SEC 1000000000
@@ -49,6 +52,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 static const std::string wakelock_filename = "/sys/power/wake_lock";
 
 inline static void system_wake_lock_toggle(bool lock, std::string lock_name, int delay_ms) {
+#ifdef WAKELOCKS_ENABLED
   if (lock_name.empty()) return;
 
   syslog(LOG_INFO, "Wakelock: %s, status:%s, timeout:%ums \n",
@@ -80,6 +84,7 @@ inline static void system_wake_lock_toggle(bool lock, std::string lock_name, int
            lock ? "lock" : "unlock");
 
   wakelock_file.close();
+#endif // WAKELOCKS_ENABLED
 }
 
 /** @} */
