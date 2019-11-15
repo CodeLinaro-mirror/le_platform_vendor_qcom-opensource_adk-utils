@@ -8,6 +8,7 @@ elseif(ADK_LOG_BACKEND_DEFAULT_SYSTEMD)
   set(ADK_LOG_BACKEND_STR "ADK_LOG_BACKEND_SYSTEMD")
 endif()
 
+set(ADK_LOG_LEVEL_STR "adk_log_level::${ADK_LOG_LEVEL}")
 configure_file("log.h.in" "adk/log.h" )
 
 install(

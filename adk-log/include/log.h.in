@@ -141,7 +141,7 @@ enum adk_log_level {
 
 /** @brief ADK Log level */
 #ifndef ADK_LOG_LEVEL
-#define ADK_LOG_LEVEL adk_log_level::DEBUG
+#define ADK_LOG_LEVEL @ADK_LOG_LEVEL_STR@
 #endif  // ADK_LOG_LEVEL
 
 /**
