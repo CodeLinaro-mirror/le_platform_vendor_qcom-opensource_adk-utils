@@ -43,6 +43,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include <syslog.h>
 #include <fstream>
+#include "adk/log.h"
 
 /* WakeLock macros */
 #define MAX_WAKE_LOCK_COMMAND_STRING 100
@@ -54,9 +55,6 @@ static const std::string wakelock_filename = "/sys/power/wake_lock";
 inline static void system_wake_lock_toggle(bool lock, std::string lock_name, int delay_ms) {
 #ifdef WAKELOCKS_ENABLED
   if (lock_name.empty()) return;
-
-  syslog(LOG_INFO, "Wakelock: %s, status:%s, timeout:%ums \n",
-         lock_name.c_str(), lock ? "lock" : "unlock", delay_ms);
 
   long long delay = delay_ms * 1000000ll;
   std::ofstream wakelock_file;
@@ -77,10 +75,7 @@ inline static void system_wake_lock_toggle(bool lock, std::string lock_name, int
   }
 
   if (wakelock_file.bad())
-    syslog(LOG_INFO, "Failed to acquire %s %s \n", lock_name.c_str(),
-           lock ? "lock" : "unlock");
-  else
-    syslog(LOG_INFO, "Success to acquire %s %s\n", lock_name.c_str(),
+    ADK_LOG_ERROR( "Failed to acquire wakelock %s %s \n", lock_name.c_str(),
            lock ? "lock" : "unlock");
 
   wakelock_file.close();
